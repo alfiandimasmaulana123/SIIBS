@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Akun Saya | SIIBS</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+    <!-- Font Awesome -->
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+
+    <!-- CSS Modul -->
+    <link rel="stylesheet" href="Profil.style.css">
+    <link rel="stylesheet" href="siibs-core.css">
+</head>
+
+<body>
+    <div class="app">
+
+        <!-- Konten Utama -->
+        <main class="main">
+
+            <!-- Header -->
+            <header class="header">
+                <div class="header-left">
+                    <div>
+                        <h1>Akun Saya</h1>
+                        <p>Informasi akun dan pengaturan password</p>
+                    </div>
+                </div>
+
+                <div class="header-right">
+                    <button
+                        class="icon-button"
+                        id="notificationButton"
+                        aria-label="Notifikasi"
+                        title="Notifikasi"
+                        type="button"
+                    >
+                        <i class="fa-regular fa-bell"></i>
+                    </button>
+                </div>
+            </header>
+
+            <!-- Isi Halaman -->
+                <div class="content">
+                    <section class="page-intro">
+                        <div><h2>Akun Saya</h2><p>Informasi akun dan pengaturan password</p></div>
+                    </section>
+                    <section class="panel">
+                        <div class="panel-head"><div><h3>Informasi Akun</h3><p>Akun yang sedang digunakan</p></div></div>
+                        <div class="panel-body">
+                            <dl class="detail-list">
+                                <div><dt>Username</dt><dd id="profUsername">-</dd></div>
+                                <div><dt>Nama lengkap</dt><dd id="profNama">-</dd></div>
+                                <div><dt>Peran</dt><dd id="profRole">-</dd></div>
+                            </dl>
+                        </div>
+                    </section>
+                    <section class="panel">
+                        <div class="panel-head"><div><h3>Ubah Password</h3><p>Gunakan minimal 6 karakter dan jangan bagikan ke orang lain</p></div></div>
+                        <div class="panel-body">
+                            <form id="passwordForm" class="password-form" novalidate>
+                                <div class="pw-field"><label for="oldPassword">Password lama *</label><input type="password" id="oldPassword" autocomplete="current-password"></div>
+                                <div class="pw-field"><label for="newPassword">Password baru *</label><input type="password" id="newPassword" autocomplete="new-password"></div>
+                                <div class="pw-field"><label for="confirmPassword">Ulangi password baru *</label><input type="password" id="confirmPassword" autocomplete="new-password"></div>
+                                <p class="form-error" id="passwordError" role="alert"></p>
+                                <button class="btn btn-primary" type="submit" id="savePassword">Simpan Password</button>
+                            </form>
+                        </div>
+                    </section>
+                </div>
+
+</main>
+    </div>
+
+    <!-- Notifikasi -->
+    <div
+        class="toast"
+        id="toast"
+        role="status"
+    ></div>
+
+        <!-- Konfigurasi & lapisan data (urutan penting) -->
+    <script src="js/config.js"></script>
+    <script src="js/mock-seed.js"></script>
+    <script src="js/siibs-core.js"></script>
+    <script src="js/siibs-ui.js"></script>
+    <script src="js/siibs-nav.js"></script>
+    <script src="Profil.script.js"></script>
+</body>
+</html>

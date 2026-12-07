@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SIIBS - Dashboard</title>
+
+    <!-- Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="dashboard.style.css">
+    <link rel="stylesheet" href="siibs-core.css">
+</head>
+
+<body>
+
+
+    <div class="app">
+
+        <!-- =====================================
+             SIDEBAR
+        ====================================== -->
+
+        <aside class="sidebar" id="sidebar">
+
+            <!-- Logo -->
+            <div class="sidebar-logo">
+
+                <img src="assets/smk-wachid-hasyim-surabaya.png" alt="Logo SIIBS">
+
+                <div class="logo-text">
+                    <h2>SIIBS</h2>
+                    <span>Yayasan Wachid Hasyim</span>
+                </div>
+
+            </div>
+
+
+            <!-- Navigation -->
+            <nav class="sidebar-nav" aria-label="Menu utama">
+                <!-- Diisi otomatis oleh js/siibs-nav.js (daftar menu ada di satu tempat) -->
+            </nav>
+
+
+            <!-- Sidebar Bottom -->
+            <div class="sidebar-bottom">
+
+                <div class="user-profile">
+
+                    <div class="avatar" id="userAvatar">
+                        AD
+                    </div>
+
+                    <div class="user-info">
+
+                        <strong id="userName">Administrator</strong>
+
+                        <span id="userRole">Admin</span>
+
+                    </div>
+
+                </div>
+
+
+                <button class="logout-button" id="logoutButton">
+
+                    <i class="fa-solid fa-arrow-right-from-bracket"></i>
+
+                    <span>Keluar</span>
+
+                </button>
+
+            </div>
+
+        </aside>
+
+
+        <!-- =====================================
+             MAIN
+        ====================================== -->
+
+        <main class="main">
+
+            <!-- HEADER -->
+
+            <header class="header">
+
+                <div class="header-left">
+
+                    <button class="mobile-menu" id="mobileMenu">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+
+                    <div>
+
+                        <h1>Dashboard</h1>
+
+                        <p>
+                            Ringkasan sistem inventaris sekolah
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="header-right">
+
+                    <!-- Notification -->
+
+                    <button class="notification-button" id="notificationButton">
+
+                        <i class="fa-regular fa-bell"></i>
+
+                    </button>
+
+
+                    <!-- Add Button -->
+
+                    <button class="add-button" id="addButton">
+
+                        <i class="fa-solid fa-plus"></i>
+
+                        <span>Tambah barang</span>
+
+                    </button>
+
+                </div>
+
+            </header>
+
+
+            <!-- =====================================
+                 CONTENT
+            ====================================== -->
+
+            <div class="content">
+
+                <!-- Greeting -->
+
+                <section class="welcome-section">
+
+                    <h2>
+                        Selamat Datang, Administrator.
+                    </h2>
+
+                    <p>
+                        Berikut informasi inventaris barang sekolah saat ini.
+                    </p>
+
+                </section>
+
+
+                <!-- =================================
+                     STATISTICS
+                ================================== -->
+
+                <section class="stats-grid">
+
+
+                    <!-- Total -->
+
+                    <div class="stat-card">
+
+                        <div class="stat-icon blue">
+
+                            <i class="fa-solid fa-cube"></i>
+
+                        </div>
+
+                        <div class="stat-content">
+
+                            <strong class="counter" data-target="1250">
+                                0
+                            </strong>
+
+                            <span>Total barang</span>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Good -->
+
+                    <div class="stat-card">
+
+                        <div class="stat-icon purple">
+
+                            <i class="fa-regular fa-circle-check"></i>
+
+                        </div>
+
+                        <div class="stat-content">
+
+                            <strong class="counter" data-target="1050">
+                                0
+                            </strong>
+
+                            <span>Kondisi baik</span>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Damaged -->
+
+                    <div class="stat-card">
+
+                        <div class="stat-icon orange">
+
+                            <i class="fa-solid fa-triangle-exclamation"></i>
+
+                        </div>
+
+                        <div class="stat-content">
+
+                            <strong class="counter" data-target="150">
+                                0
+                            </strong>
+
+                            <span>Rusak</span>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Lost -->
+
+                    <div class="stat-card">
+
+                        <div class="stat-icon red">
+
+                            <i class="fa-solid fa-exclamation"></i>
+
+                        </div>
+
+                        <div class="stat-content">
+
+                            <strong class="counter" data-target="50">
+                                0
+                            </strong>
+
+                            <span>Hilang</span>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- =================================
+                     CHART ROW
+                ================================== -->
+
+                <section class="dashboard-grid">
+
+                    <!-- Kondisi Barang -->
+
+                    <div class="panel condition-panel">
+
+                        <div class="panel-header">
+
+                            <div>
+
+                                <h3>Kondisi Barang</h3>
+
+                                <p>
+                                    Ringkasan kondisi inventaris
+                                </p>
+
+                            </div>
+
+                            <button class="outline-button">
+                                Lihat Detail
+                            </button>
+
+                        </div>
+
+
+                        <div class="condition-content">
+
+                            <div class="donut-chart" id="conditionDonut" role="img" aria-label="Grafik kondisi barang">
+
+                                <div class="donut-center">
+
+                                    <strong id="conditionTotal">0</strong>
+
+                                    <span>Total</span>
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="legend">
+
+                                <div class="legend-item">
+
+                                    <span class="legend-color good"></span>
+
+                                    <div>
+                                        <strong>Baik</strong>
+                                        <span id="goodLegend">0 barang</span>
+                                    </div>
+
+                                </div>
+
+
+                                <div class="legend-item">
+
+                                    <span class="legend-color damaged"></span>
+
+                                    <div>
+                                        <strong>Rusak</strong>
+                                        <span id="damagedLegend">0 barang</span>
+                                    </div>
+
+                                </div>
+
+
+                                <div class="legend-item">
+
+                                    <span class="legend-color lost"></span>
+
+                                    <div>
+                                        <strong>Hilang</strong>
+                                        <span id="missingLegend">0 barang</span>
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Peminjaman -->
+
+                    <div class="panel loan-panel">
+
+                        <div class="panel-header">
+
+                            <div>
+
+                                <h3>Peminjaman</h3>
+
+                                <p>
+                                    Status peminjaman barang
+                                </p>
+
+                            </div>
+
+                            <button class="outline-button">
+                                Lihat Semua
+                            </button>
+
+                        </div>
+
+
+                        <div class="loan-content">
+
+                            <div class="loan-number">
+
+                                <strong id="loanTotal">0</strong>
+
+                                <span>Barang dipinjam</span>
+
+                            </div>
+
+
+                            <div class="progress-wrapper">
+
+                                <div class="progress-info">
+
+                                    <span>Pengajuan</span>
+
+                                    <strong id="loanApplications">0</strong>
+
+                                </div>
+
+                                <div class="progress">
+                                    <span id="loanApplicationsBar" style="width: 0%;"></span>
+                                </div>
+
+                            </div>
+
+
+                            <div class="progress-wrapper">
+
+                                <div class="progress-info">
+
+                                    <span>Sedang dipinjam</span>
+
+                                    <strong id="loanOngoing">0</strong>
+
+                                </div>
+
+                                <div class="progress">
+                                    <span id="loanOngoingBar" style="width: 0%;"></span>
+                                </div>
+
+                            </div>
+
+
+                            <div class="progress-wrapper">
+
+                                <div class="progress-info">
+
+                                    <span>Belum dikembalikan</span>
+
+                                    <strong id="loanNotReturned">0</strong>
+
+                                </div>
+
+                                <div class="progress">
+                                    <span id="loanNotReturnedBar" style="width: 0%;"></span>
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- =================================
+                     BARANG TERBARU
+                ================================== -->
+
+                <section class="panel recent-panel">
+
+                    <div class="panel-header">
+
+                        <div>
+
+                            <h3>Barang Terbaru</h3>
+
+                            <p>
+                                Barang yang baru ditambahkan
+                            </p>
+
+                        </div>
+
+                        <button class="outline-button">
+                            Lihat Semua
+                        </button>
+
+                    </div>
+
+
+                    <div class="table-wrapper">
+
+                        <table>
+
+                            <thead>
+
+                                <tr>
+
+                                    <th>Kode Barang</th>
+
+                                    <th>Nama Barang</th>
+
+                                    <th>Kategori</th>
+
+                                    <th>Jumlah</th>
+
+                                    <th>Kondisi</th>
+
+                                    <th>Lokasi</th>
+                                    <th>Lantai</th>
+
+                                </tr>
+
+                            </thead>
+
+
+                            <tbody id="recentItems">
+
+                                <tr>
+
+                                    <td>BRG-001</td>
+
+                                    <td>
+
+                                        <div class="item-name">
+
+                                            <span>Komputer Desktop</span>
+
+                                        </div>
+
+                                    </td>
+
+                                    <td>Elektronik</td>
+
+                                    <td>10</td>
+
+                                    <td>
+                                        <span class="status good-status">
+                                            Baik
+                                        </span>
+                                    </td>
+
+                                    <td>Lab Komputer</td>
+
+                                </tr>
+
+
+                                <tr>
+
+                                    <td>BRG-002</td>
+
+                                    <td>
+
+                                        <div class="item-name">
+
+                                            <span>Kursi Siswa</span>
+
+                                        </div>
+
+                                    </td>
+
+                                    <td>Furniture</td>
+
+                                    <td>30</td>
+
+                                    <td>
+                                        <span class="status good-status">
+                                            Baik
+                                        </span>
+                                    </td>
+
+                                    <td>Ruang 8A</td>
+
+                                </tr>
+
+
+                                <tr>
+
+                                    <td>BRG 003</td>
+
+                                    <td>
+
+                                        <div class="item-name">
+
+                                            <span>Printer Epson</span>
+
+                                        </div>
+
+                                    </td>
+
+                                    <td>Elektronik</td>
+
+                                    <td>2</td>
+
+                                    <td>
+                                        <span class="status damaged-status">
+                                            Rusak
+                                        </span>
+                                    </td>
+
+                                    <td>Ruang TU</td>
+
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </section>
+
+            </div>
+
+        </main>
+
+    </div>
+
+
+    <!-- JavaScript -->
+    <!-- Konfigurasi & lapisan data (urutan penting) -->
+    <script src="js/config.js"></script>
+    <script src="js/mock-seed.js"></script>
+    <script src="js/siibs-core.js"></script>
+    <script src="js/siibs-ui.js"></script>
+    <script src="js/siibs-nav.js"></script>
+    <script src="dashboard.script.js"></script>
+
+</body>
+
+</html>

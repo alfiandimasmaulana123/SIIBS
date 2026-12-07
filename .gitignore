@@ -1,0 +1,17 @@
+# Environment dan rahasia
+siibs-api/.env
+.env
+
+# CodeIgniter
+siibs-api/writable/cache/*
+siibs-api/writable/logs/*
+siibs-api/writable/session/*
+siibs-api/writable/uploads/*
+
+# Dependencies
+siibs-api/vendor/
+
+# Sistem operasi dan editor
+.DS_Store
+Thumbs.db
+.vscode/

@@ -1,0 +1,208 @@
+
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Login SIIBS - Sistem Informasi Inventaris Barang Sekolah</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <link rel="stylesheet" href="login.style.css">
+    <link rel="stylesheet" href="siibs-core.css">
+</head>
+
+<body>
+
+    <main class="login-page">
+
+        <div class="login-card">
+
+            <!-- BAGIAN KIRI -->
+            <section class="login-left">
+
+                <div class="left-content">
+
+                    <div class="school-logo">
+                        <img
+                            src="assets/smk-wachid-hasyim-surabaya.png"
+                            alt="Logo Yayasan Wachid Hasyim">
+                    </div>
+
+                    <h1 class="brand-title">SIIBS</h1>
+
+                    <div class="brand-description">
+                        <h2>INVENTARIS TERINTEGRASI</h2>
+                        <p>Kelola aset sekolah dengan lebih tertib.</p>
+                    </div>
+
+                </div>
+
+                <div class="left-footer">
+                    <span>© SIIBS - Yayasan Wachid Hasyim</span>
+                </div>
+
+            </section>
+
+
+            <!-- BAGIAN KANAN -->
+            <section class="login-right">
+
+                <div class="form-container">
+
+                    <div class="organization">
+
+                        <img
+                            src="assets/smk-wachid-hasyim-surabaya.png"
+                            alt="Logo Sekolah"
+                            class="organization-logo">
+
+                        <div class="organization-text">
+                            <span>Sistem Informasi Inventaris Barang Sekolah</span>
+                            <strong>SIIBS - Yayasan Wachid Hasyim</strong>
+                        </div>
+
+                    </div>
+
+
+                    <div class="welcome">
+                        <h2>Selamat Datang</h2>
+                        <p>Masuk untuk mengakses sistem inventaris.</p>
+                    </div>
+
+
+                    <!-- FORM LOGIN -->
+                    <form id="loginForm" autocomplete="on">
+
+                        <div class="form-group">
+
+                            <label for="username">Username</label>
+
+                            <div class="input-wrapper">
+
+                                <i class="fa-regular fa-user"></i>
+
+                                <input
+                                    type="text"
+                                    id="username"
+                                    name="username"
+                                    placeholder="Masukkan username kamu"
+                                    autocomplete="username"
+                                    autocapitalize="off"
+                                    spellcheck="false"
+                                    minlength="3"
+                                    required>
+
+                            </div>
+
+                            <small class="error-message" id="usernameError" aria-live="polite"></small>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="password">Password</label>
+
+                            <div class="input-wrapper">
+
+                                <i class="fa-solid fa-lock"></i>
+
+                                <input
+                                    type="password"
+                                    id="password"
+                                    name="password"
+                                    placeholder="Masukkan password kamu"
+                                    autocomplete="current-password"
+                                    required>
+
+                                <button
+                                    type="button"
+                                    class="toggle-password"
+                                    id="togglePassword"
+                                    aria-label="Tampilkan password">
+
+                                    <i class="fa-regular fa-eye"></i>
+
+                                </button>
+
+                            </div>
+
+                            <small class="error-message" id="passwordError" aria-live="polite"></small>
+
+                        </div>
+
+
+                        <div class="form-options">
+
+                            <label class="remember">
+
+                                <input
+                                    type="checkbox"
+                                    id="remember"
+                                    name="remember">
+
+                                <span>Ingat saya</span>
+
+                            </label>
+
+                            <a href="#" id="forgotPassword">Lupa password?</a>
+
+                        </div>
+
+
+                        <button
+                            type="submit"
+                            class="login-button"
+                            id="loginButton">
+
+                            <span id="buttonText">Masuk</span>
+
+                        </button>
+
+
+                        <!-- LINK PENDAFTARAN AKUN BARU -->
+                        <div class="register-link">
+
+                            <span>Belum memiliki akun?</span>
+
+                            <a href="./daftar.html" id="registerLink">
+                                Buat Akun Baru
+                            </a>
+
+                        </div>
+
+
+                        <div
+                            class="login-message"
+                            id="loginMessage"
+                            aria-live="polite">
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </section>
+
+        </div>
+
+    </main>
+
+
+    <!-- JAVASCRIPT -->
+    <script src="js/config.js"></script>
+    <script src="js/mock-seed.js"></script>
+    <script src="js/siibs-core.js"></script>
+    <script src="js/siibs-ui.js"></script>
+    <script src="login.script.js"></script>
+
+</body>
+</html>

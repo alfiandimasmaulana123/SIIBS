@@ -1,0 +1,189 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SIIBS - Daftar Akun Baru</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            background: #f2f5fa;
+        }
+
+        .register-card {
+            width: 100%;
+            max-width: 460px;
+            padding: 35px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 8px 30px rgba(0,0,0,.08);
+        }
+
+        .register-header {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .register-header i {
+            font-size: 42px;
+            color: #3157d5;
+            margin-bottom: 12px;
+        }
+
+        .register-header h1 {
+            font-size: 25px;
+            color: #202a3b;
+        }
+
+        .register-header p {
+            color: #7b8494;
+            margin-top: 8px;
+            font-size: 14px;
+        }
+
+        .form-group {
+            margin-bottom: 17px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 14px;
+            font-weight: bold;
+            margin-bottom: 8px;
+            color: #344054;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #d7dce5;
+            border-radius: 8px;
+            outline: none;
+            font-size: 14px;
+        }
+
+        .form-group input:focus {
+            border-color: #3157d5;
+        }
+
+        .register-button {
+            width: 100%;
+            padding: 14px;
+            background: #3157d5;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .register-button:hover {
+            background: #2445b5;
+        }
+
+        .register-button:disabled {
+            opacity: .6;
+            cursor: not-allowed;
+        }
+
+        #message {
+            margin: 15px 0;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .success { color: #16834a; }
+        .error { color: #dc2626; }
+
+        .login-link {
+            margin-top: 20px;
+            text-align: center;
+            font-size: 14px;
+            color: #667085;
+        }
+
+        .login-link a {
+            color: #3157d5;
+            font-weight: bold;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="register-card">
+
+        <div class="register-header">
+            <i class="fa-solid fa-user-plus"></i>
+            <h1>Daftar Akun Baru</h1>
+            <p>Buat akun untuk menggunakan Sistem Informasi Inventaris Barang Sekolah.</p>
+        </div>
+
+        <form id="registerForm">
+
+            <div class="form-group">
+                <label for="nama">Nama Lengkap</label>
+                <input type="text" id="nama" required maxlength="100"
+                       placeholder="Masukkan nama lengkap">
+            </div>
+
+            <div class="form-group">
+                <label for="username">Username</label>
+                <input type="text" id="username" required minlength="3"
+                       maxlength="30" autocomplete="username"
+                       placeholder="Buat username">
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" required minlength="8"
+                       autocomplete="new-password"
+                       placeholder="Minimal 8 karakter">
+            </div>
+
+            <div class="form-group">
+                <label for="confirmPassword">Konfirmasi Password</label>
+                <input type="password" id="confirmPassword" required
+                       autocomplete="new-password"
+                       placeholder="Ulangi password">
+            </div>
+
+            <p id="message" role="status"></p>
+
+            <button type="submit" class="register-button" id="registerButton">
+                Buat Akun
+            </button>
+
+        </form>
+
+        <div class="login-link">
+            Sudah mempunyai akun?
+            <a href="login.html">Login sekarang</a>
+        </div>
+
+    </main>
+
+    <script src="js/config.js"></script>
+    <script src="js/mock-seed.js"></script>
+    <script src="js/siibs-core.js"></script>
+    <script src="daftar.script.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Tambah Barang | SIIBS</title>
+
+    <!-- Google Font -->
+    <link
+        rel="preconnect"
+        href="https://fonts.googleapis.com"
+    >
+
+    <link
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin
+    >
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+    <!-- Font Awesome -->
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+
+    <!-- CSS -->
+    <link
+        rel="stylesheet"
+        href="Tambahbarang.style.css"
+    >
+    <link rel="stylesheet" href="siibs-core.css">
+</head>
+
+
+<body>
+
+    <!-- =====================================================
+         HEADER
+    ====================================================== -->
+
+    <header class="page-header">
+
+        <div class="header-title">
+
+            <h1>
+                <i class="fa-solid fa-plus"></i>
+                Tambah Barang
+            </h1>
+
+        </div>
+
+    </header>
+
+
+    <!-- =====================================================
+         MAIN CONTENT
+    ====================================================== -->
+
+    <main class="main-content">
+
+        <section class="form-card">
+
+            <form
+                id="addItemForm"
+                autocomplete="off"
+            >
+
+                <!-- =================================================
+                     KOLOM KIRI
+                ================================================== -->
+
+                <div class="form-column">
+
+                    <!-- Kode Barang -->
+                    <div class="form-group">
+
+                        <label for="kodeBarang">
+                            Kode Barang
+                        </label>
+
+                        <input
+                            type="text"
+                            id="kodeBarang"
+                            name="kodeBarang"
+                            placeholder=""
+                            required
+                        >
+
+                        <small
+                            class="error-message"
+                            id="kodeBarangError"
+                        ></small>
+
+                    </div>
+
+
+                    <!-- Nama Barang -->
+                    <div class="form-group">
+
+                        <label for="namaBarang">
+                            Nama Barang
+                        </label>
+
+                        <input
+                            type="text"
+                            id="namaBarang"
+                            name="namaBarang"
+                            required
+                        >
+
+                        <small
+                            class="error-message"
+                            id="namaBarangError"
+                        ></small>
+
+                    </div>
+
+
+                    <!-- Kategori -->
+                    <div class="form-group">
+
+                        <label for="kategori">
+                            Kategori
+                        </label>
+
+                        <div class="select-wrapper">
+
+                            <select
+                                id="kategori"
+                                name="kategori"
+                                required
+                            >
+
+                                <option
+                                    value=""
+                                    selected
+                                    disabled
+                                >
+                                    Pilih kategori
+                                </option>
+
+                                <option value="Elektronik">
+                                    Elektronik
+                                </option>
+
+                                <option value="Furniture">
+                                    Furniture
+                                </option>
+
+                                <option value="ATK">
+                                    ATK
+                                </option>
+
+                                <option value="Peralatan">
+                                    Peralatan
+                                </option>
+
+                                <option value="Kendaraan">
+                                    Kendaraan
+                                </option>
+
+                                <option value="Lainnya">
+                                    Lainnya
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Tanggal Pembelian -->
+                    <div class="form-group">
+
+                        <label for="tanggalPembelian">
+                            Tanggal Pembelian
+                        </label>
+
+                        <div class="input-icon-wrapper">
+
+                            <input
+                                type="date"
+                                id="tanggalPembelian"
+                                name="tanggalPembelian"
+                                required
+                            >
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Harga Satuan -->
+                    <div class="form-group">
+
+                        <label for="hargaSatuan">
+                            Harga Satuan
+                        </label>
+
+                        <div class="currency-input">
+
+                            <span>Rp</span>
+
+                            <input
+                                type="number"
+                                id="hargaSatuan"
+                                name="hargaSatuan"
+                                min="0"
+                                placeholder=""
+                                required
+                            >
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Jumlah -->
+                    <div class="form-group">
+
+                        <label for="jumlah">
+                            Jumlah
+                        </label>
+
+                        <input
+                            type="number"
+                            id="jumlah"
+                            name="jumlah"
+                            min="1"
+                            value="1"
+                            required
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <!-- =================================================
+                     KOLOM KANAN
+                ================================================== -->
+
+                <div class="form-column">
+
+                    <!-- Kondisi -->
+                    <div class="form-group">
+
+                        <label for="kondisi">
+                            Kondisi
+                        </label>
+
+                        <div class="select-wrapper">
+
+                            <select
+                                id="kondisi"
+                                name="kondisi"
+                                required
+                            >
+
+                                <option
+                                    value=""
+                                    selected
+                                    disabled
+                                >
+                                    Pilih kondisi
+                                </option>
+
+                                <option value="Baik">
+                                    Baik
+                                </option>
+
+                                <option value="Rusak">
+                                    Rusak
+                                </option>
+
+                                <option value="Hilang">
+                                    Hilang
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Lokasi -->
+                    <div class="form-group">
+
+                        <label for="lokasi">
+                            Lokasi
+                        </label>
+
+                        <div class="select-wrapper">
+
+                            <select
+                                id="lokasi"
+                                name="lokasi"
+                                required
+                            >
+
+                                <option
+                                    value=""
+                                    selected
+                                    disabled
+                                >
+                                    Pilih lokasi
+                                </option>
+
+                                <option value="Ruang Guru">
+                                    Ruang Guru
+                                </option>
+
+                                <option value="Ruang TU">
+                                    Ruang TU
+                                </option>
+
+                                <option value="Laboratorium">
+                                    Laboratorium
+                                </option>
+
+                                <option value="Perpustakaan">
+                                    Perpustakaan
+                                </option>
+
+                                <option value="Kelas">
+                                    Kelas
+                                </option>
+
+                                <option value="Gudang">
+                                    Gudang
+                                </option>
+
+                                <option value="Lainnya">
+                                    Lainnya
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Lantai -->
+                    <div class="form-group">
+
+                        <label for="lantai">
+                            Lantai
+                        </label>
+
+                        <div class="select-wrapper">
+
+                            <select
+                                id="lantai"
+                                name="lantai"
+                                required
+                            >
+
+                                <option
+                                    value=""
+                                    selected
+                                    disabled
+                                >
+                                    Pilih lantai
+                                </option>
+
+                                <option value="Lantai 1">
+                                    Lantai 1
+                                </option>
+
+                                <option value="Lantai 2">
+                                    Lantai 2
+                                </option>
+
+                                <option value="Lantai 3">
+                                    Lantai 3
+                                </option>
+
+                                <option value="Lantai 4">
+                                    Lantai 4
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Deskripsi -->
+                    <div class="form-group description-group">
+
+                        <label for="deskripsi">
+                            Deskripsi
+                        </label>
+
+                        <textarea
+                            id="deskripsi"
+                            name="deskripsi"
+                            rows="5"
+                            placeholder=""
+                        ></textarea>
+
+                    </div>
+
+
+                    <!-- Foto Barang -->
+                    <div class="form-group description-group photo-group">
+                        <label for="foto">Foto Barang <span class="optional">(opsional)</span></label>
+                        <div class="photo-box">
+                            <img id="fotoPreview" alt="Pratinjau foto barang" hidden>
+                            <div class="photo-actions">
+                                <input type="file" id="foto" name="foto" accept="image/png,image/jpeg,image/webp">
+                                <button type="button" class="btn btn-cancel" id="fotoRemove" hidden>Hapus foto</button>
+                                <small class="photo-hint">JPG, PNG, atau WebP (maks. 5 MB). Otomatis diperkecil agar ringan.</small>
+                                <small class="error-message" id="fotoError"></small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- BUTTON -->
+                    <div class="form-actions">
+
+                        <button
+                            type="button"
+                            class="btn btn-cancel"
+                            id="cancelButton"
+                        >
+                            Batal
+                        </button>
+
+                        <button
+                            type="submit"
+                            class="btn btn-save"
+                            id="saveButton"
+                        >
+                            Simpan
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </form>
+
+        </section>
+
+    </main>
+
+
+    <!-- =====================================================
+         TOAST
+    ====================================================== -->
+
+    <div
+        class="toast"
+        id="toast"
+    >
+
+        <div class="toast-icon">
+            <i class="fa-solid fa-check"></i>
+        </div>
+
+        <div class="toast-content">
+
+            <strong id="toastTitle">
+                Berhasil
+            </strong>
+
+            <span id="toastMessage">
+                Data berhasil disimpan.
+            </span>
+
+        </div>
+
+        <button
+            type="button"
+            class="toast-close"
+            id="toastClose"
+        >
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+
+    </div>
+
+
+    <!-- JavaScript -->
+    <!-- Konfigurasi & lapisan data (urutan penting) -->
+    <script src="js/config.js"></script>
+    <script src="js/mock-seed.js"></script>
+    <script src="js/siibs-core.js"></script>
+    <script src="js/siibs-ui.js"></script>
+    <script src="js/siibs-nav.js"></script>
+    <script src="Tambahbarang.script.js"></script>
+
+</body>
+
+</html>

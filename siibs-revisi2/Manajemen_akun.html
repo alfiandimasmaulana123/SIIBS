@@ -1,0 +1,85 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>SIIBS - Manajemen Akun</title>
+
+    <link rel="stylesheet" href="dashboard.style.css">
+    <link rel="stylesheet" href="siibs-core.css">
+    <style>
+        .management-container {
+            padding: 30px;
+        }
+        .management-card {
+            background: white;
+            padding: 24px;
+            border-radius: 12px;
+            margin-top: 20px;
+            overflow-x: auto;
+        }
+        .management-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        .management-table th,
+        .management-table td {
+            padding: 14px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+        .unblock-button {
+            background: #16834a;
+            color: white;
+            border: none;
+            padding: 9px 13px;
+            border-radius: 7px;
+            cursor: pointer;
+        }
+        .unblock-button:disabled {
+            opacity: .5;
+            cursor: not-allowed;
+        }
+        .blocked { color: #dc2626; font-weight: bold; }
+        .active { color: #16834a; font-weight: bold; }
+        #message { margin-top: 15px; }
+    </style>
+</head>
+
+<body>
+    <main class="management-container">
+        <h1>Manajemen Akun</h1>
+        <p>Pengelolaan akun pengguna SIIBS oleh Administrator.</p>
+
+        <section class="management-card">
+            <h3>Daftar Akun Pengguna</h3>
+
+            <table class="management-table">
+                <thead>
+                    <tr>
+                        <th>Username</th>
+                        <th>Nama</th>
+                        <th>Role</th>
+                        <th>Status</th>
+                        <th>Aksi</th>
+                    </tr>
+                </thead>
+                <tbody id="accountList"></tbody>
+            </table>
+
+            <p id="message" role="status"></p>
+
+            <button onclick="location.href='Dashboard.html'">
+                Kembali ke Dashboard
+            </button>
+        </section>
+    </main>
+
+    <script src="js/config.js"></script>
+    <script src="js/mock-seed.js"></script>
+    <script src="js/siibs-core.js"></script>
+    <script src="js/siibs-nav.js"></script>
+    <script src="manajemen-akun.script.js"></script>
+</body>
+</html>

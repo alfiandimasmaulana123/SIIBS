@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Semua Barang | SIIBS</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="Semua_barang.style.css">
+    <link rel="stylesheet" href="siibs-core.css">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="topbar">
+
+        <div class="topbar-left">
+            <div class="page-brand">
+                <i class="fa-solid fa-cube"></i>
+                <span>Semua Barang</span>
+            </div>
+        </div>
+
+        <div class="topbar-right">
+
+            <button class="icon-button notification-button"
+                    id="notificationButton"
+                    type="button"
+                    aria-label="Notifikasi">
+                <i class="fa-regular fa-bell"></i>
+            </button>
+
+            <div class="user-profile">
+                <span class="avatar" id="userAvatar">AD</span>
+
+                <div>
+                    <strong id="userName">Administrator</strong>
+                    <small id="userRole">Admin</small>
+                </div>
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- KONTEN UTAMA -->
+    <main class="page-container">
+
+        <!-- JUDUL HALAMAN -->
+        <section class="page-heading">
+
+            <div>
+                <h1>Data Inventaris</h1>
+                <p>Kelola seluruh barang inventaris sekolah</p>
+            </div>
+
+            <div class="heading-actions">
+
+                <button class="button button-outline"
+                        id="templateButton"
+                        type="button"
+                        title="Unduh template Excel untuk impor barang">
+                    <i class="fa-regular fa-file-excel"></i>
+                    Template
+                </button>
+
+                <button class="button button-outline"
+                        id="importButton"
+                        type="button"
+                        title="Impor barang dari file Excel (.xlsx) atau CSV">
+                    <i class="fa-solid fa-file-import"></i>
+                    Impor
+                </button>
+                <input type="file" id="importFile" accept=".xlsx,.csv" hidden>
+
+                <button class="button button-outline"
+                        id="exportButton"
+                        type="button">
+                    <i class="fa-solid fa-download"></i>
+                    Export
+                </button>
+
+                <button class="button button-primary"
+                        id="addItemButton"
+                        type="button">
+                    <i class="fa-solid fa-plus"></i>
+                    Tambah barang
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- STATISTIK -->
+        <section class="stats-grid">
+
+            <article class="stat-card">
+                <span class="stat-icon stat-blue">
+                    <i class="fa-solid fa-cube"></i>
+                </span>
+
+                <div>
+                    <strong id="totalItems">0</strong>
+                    <span>Total barang</span>
+                </div>
+            </article>
+
+
+            <article class="stat-card">
+                <span class="stat-icon stat-purple">
+                    <i class="fa-regular fa-circle-check"></i>
+                </span>
+
+                <div>
+                    <strong id="goodItems">0</strong>
+                    <span>Kondisi baik</span>
+                </div>
+            </article>
+
+
+            <article class="stat-card">
+                <span class="stat-icon stat-orange">
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+                </span>
+
+                <div>
+                    <strong id="damagedItems">0</strong>
+                    <span>Rusak</span>
+                </div>
+            </article>
+
+
+            <article class="stat-card">
+                <span class="stat-icon stat-red">
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+                </span>
+
+                <div>
+                    <strong id="missingItems">0</strong>
+                    <span>Hilang</span>
+                </div>
+            </article>
+
+        </section>
+
+
+        <!-- PENCARIAN DAN FILTER -->
+        <section class="filter-card">
+
+            <div class="search-field">
+
+                <label for="searchInput">Cari Barang</label>
+
+                <div class="search-input-wrap">
+
+                    <i class="fa-solid fa-magnifying-glass"></i>
+
+                    <input
+                        type="search"
+                        id="searchInput"
+                        placeholder="Cari ID atau Nama Barang..."
+                        autocomplete="off"
+                    >
+
+                    <button
+                        id="clearSearchButton"
+                        type="button"
+                        aria-label="Hapus pencarian">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <div class="filter-row">
+
+                <div class="filter-field">
+                    <label for="categoryFilter">Kategori</label>
+
+                    <select id="categoryFilter">
+                        <option value="">Semua kategori</option>
+                    </select>
+                </div>
+
+
+                <div class="filter-field">
+                    <label for="conditionFilter">Kondisi</label>
+
+                    <select id="conditionFilter">
+                        <option value="">Semua kondisi</option>
+                        <option value="Baik">Baik</option>
+                        <option value="Rusak">Rusak</option>
+                        <option value="Hilang">Hilang</option>
+                    </select>
+                </div>
+
+
+                <div class="filter-field">
+                    <label for="locationFilter">Lokasi</label>
+
+                    <select id="locationFilter">
+                        <option value="">Semua lokasi</option>
+                    </select>
+                </div>
+
+
+                <div class="filter-field">
+                    <label for="floorFilter">Lantai</label>
+
+                    <select id="floorFilter">
+                        <option value="">Semua lantai</option>
+                    </select>
+                </div>
+
+
+                <button class="button button-reset"
+                        id="resetFiltersButton"
+                        type="button">
+                    Reset
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- TABEL BARANG -->
+        <section class="table-card">
+
+            <div class="table-heading">
+
+                <div>
+                    <h2>Daftar Barang</h2>
+                    <p id="resultsInfo">Menampilkan 0 barang</p>
+                </div>
+
+                <div class="table-tools">
+
+                    <label for="pageSizeSelect">Tampilkan</label>
+
+                    <select id="pageSizeSelect">
+                        <option value="10">10 / halaman</option>
+                        <option value="25" selected>25 / halaman</option>
+                        <option value="50">50 / halaman</option>
+                        <option value="100">100 / halaman</option>
+                    </select>
+
+                </div>
+
+            </div>
+
+
+            <div class="table-scroll">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>ID BARANG</th>
+                            <th>BARANG</th>
+                            <th>KATEGORI</th>
+                            <th>JUMLAH</th>
+                            <th>LOKASI</th>
+                            <th>KONDISI</th>
+                            <th>LANTAI</th>
+                            <th>STATUS</th>
+                            <th>AKSI</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="itemsTableBody">
+
+                        <tr>
+                            <td colspan="9" class="empty-state">
+
+                                <i class="fa-solid fa-box-open"></i>
+
+                                <strong>Belum ada data barang</strong>
+
+                                <span>
+                                    Tambahkan barang baru untuk menampilkan
+                                    data inventaris.
+                                </span>
+
+                            </td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+
+            <!-- PAGINATION -->
+            <div class="table-footer">
+
+                <span id="pageInfo">Halaman 1 dari 1</span>
+
+                <div class="pagination">
+
+                    <button
+                        class="pagination-button"
+                        id="prevPageButton"
+                        type="button"
+                        aria-label="Halaman sebelumnya">
+
+                        <i class="fa-solid fa-chevron-left"></i>
+
+                    </button>
+
+                    <span id="currentPageLabel">1</span>
+
+                    <button
+                        class="pagination-button"
+                        id="nextPageButton"
+                        type="button"
+                        aria-label="Halaman berikutnya">
+
+                        <i class="fa-solid fa-chevron-right"></i>
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- NOTIFIKASI -->
+    <div class="toast" id="toast" role="status" aria-live="polite">
+
+        <i class="fa-solid fa-circle-check"></i>
+
+        <span id="toastMessage">Berhasil.</span>
+
+        <button id="toastClose"
+                type="button"
+                aria-label="Tutup notifikasi">
+
+            <i class="fa-solid fa-xmark"></i>
+
+        </button>
+
+    </div>
+
+
+    <!-- JAVASCRIPT -->
+    <!-- Konfigurasi & lapisan data (urutan penting) -->
+    <script src="js/config.js"></script>
+    <script src="js/mock-seed.js"></script>
+    <script src="js/siibs-core.js"></script>
+    <script src="js/siibs-ui.js"></script>
+    <script src="js/siibs-nav.js"></script>
+    <script src="js/xlsx-lite.js"></script>
+    <script src="js/xlsx-read.js"></script>
+    <script src="Semua_barang.script.js"></script>
+
+</body>
+</html>

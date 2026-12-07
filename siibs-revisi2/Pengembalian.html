@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Pengembalian Barang | SIIBS</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+    <!-- Font Awesome -->
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+
+    <!-- CSS Modul -->
+    <link rel="stylesheet" href="Pengembalian.style.css">
+    <link rel="stylesheet" href="siibs-core.css">
+</head>
+
+<body>
+    <div class="app">
+
+        <!-- Konten Utama -->
+        <main class="main">
+
+            <!-- Header -->
+            <header class="header">
+                <div class="header-left">
+                    <div>
+                        <h1>Pengembalian Barang</h1>
+                        <p>Catat dan kelola proses pengembalian</p>
+                    </div>
+                </div>
+
+                <div class="header-right">
+                    <button
+                        class="icon-button"
+                        id="notificationButton"
+                        aria-label="Notifikasi"
+                        title="Notifikasi"
+                    >
+                        <i class="fa-regular fa-bell"></i>
+                    </button>
+                </div>
+            </header>
+
+            <!-- Isi Halaman -->
+            <div class="content">
+
+                <section class="page-intro">
+                    <div>
+                        <h2>Pengembalian Barang</h2>
+                        <p>Catat dan kelola proses pengembalian</p>
+                    </div>
+
+                </section>
+
+                <!-- Statistik Pengembalian -->
+                <section class="stats" id="moduleStats"></section>
+
+                <!-- Panel Data Pengembalian -->
+                <section class="panel">
+                    <div class="panel-head">
+                        <div>
+                            <h3>Pengembalian Barang</h3>
+                            <p id="recordCount">Kelola data secara terpusat</p>
+                        </div>
+                    </div>
+
+                    <!-- Pencarian dan Filter -->
+                    <div class="panel-body">
+                        <div class="toolbar">
+                            <input
+                                type="search"
+                                id="searchRecords"
+                                placeholder="Cari data..."
+                                aria-label="Cari data"
+                            >
+
+                            <select id="statusFilter" aria-label="Filter status">
+                                <option value="">Semua status</option>
+                            </select>
+
+                            <button class="btn" id="resetSearch">
+                                Reset
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Tabel Pengembalian -->
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>ID Transaksi</th>
+                                    <th>Peminjam</th>
+                                    <th>Barang</th>
+                                    <th>Lokasi</th>
+                                    <th>Lantai</th>
+                                    <th>Jumlah</th>
+                                    <th>Batas Kembali</th>
+                                    <th>Status</th>
+                                    <th>Aksi</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="recordsBody">
+                                <tr>
+                                    <td colspan="9" class="empty">
+                                        Memuat data...
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Footer Tabel -->
+                    <div class="table-footer">
+                        <span id="pageSummary">0 data</span>
+                        <span>Data tersimpan di browser</span>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal Form -->
+    <div class="modal-backdrop" id="modalBackdrop">
+        <section
+            class="modal"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="modalTitle"
+        >
+            <div class="modal-head">
+                <h3 id="modalTitle">Tambah Data</h3>
+
+                <button
+                    type="button"
+                    id="closeModal"
+                    aria-label="Tutup"
+                >
+                    &times;
+                </button>
+            </div>
+
+            <form id="recordForm">
+                <div class="form-grid" id="formFields"></div>
+
+                <div class="modal-foot">
+                    <button
+                        type="button"
+                        class="btn"
+                        id="cancelModal"
+                    >
+                        Batal
+                    </button>
+
+                    <button
+                        type="submit"
+                        class="btn btn-primary"
+                    >
+                        Simpan
+                    </button>
+                </div>
+            </form>
+        </section>
+    </div>
+
+    <!-- Notifikasi Toast -->
+    <div class="toast" id="toast" role="status"></div>
+
+    <!-- Konfigurasi Modul Pengembalian -->
+
+    <!-- JavaScript Modul -->
+    <!-- Konfigurasi & lapisan data (urutan penting) -->
+    <script src="js/config.js"></script>
+    <script src="js/mock-seed.js"></script>
+    <script src="js/siibs-core.js"></script>
+    <script src="js/siibs-ui.js"></script>
+    <script src="js/siibs-nav.js"></script>
+    <script src="Pengembalian.script.js"></script>
+</body>
+</html>

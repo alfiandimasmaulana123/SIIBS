@@ -1,0 +1,748 @@
+/* =========================================================
+   SIIBS - TAMBAH BARANG
+   STYLE.CSS
+========================================================= */
+
+
+/* =========================================================
+   RESET
+========================================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary: #1f55e5;
+    --primary-dark: #1748c7;
+    --primary-light: #eef3ff;
+
+    --background: #f5f6f8;
+
+    --white: #ffffff;
+
+    --text: #16181d;
+    --text-secondary: #555c66;
+    --text-muted: #9298a1;
+
+    --border: #cbd1db;
+
+    --danger: #dc3545;
+
+    --shadow:
+        0 12px 25px rgba(0, 0, 0, 0.10);
+
+    --radius: 16px;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+
+    font-family: "Inter", sans-serif;
+
+    background: var(--background);
+
+    color: var(--text);
+
+    -webkit-font-smoothing: antialiased;
+}
+
+
+/* =========================================================
+   HEADER
+========================================================= */
+
+.page-header {
+    width: 100%;
+
+    height: 68px;
+
+    display: flex;
+    align-items: center;
+
+    padding: 0 17px;
+
+    background: var(--white);
+
+    border-bottom: 1px solid #eceef1;
+}
+
+.header-title {
+    display: flex;
+    align-items: center;
+
+    gap: 8px;
+}
+
+.header-title h1 {
+    display: flex;
+    align-items: center;
+
+    gap: 5px;
+
+    color: #101216;
+
+    font-size: 20px;
+    font-weight: 800;
+
+    line-height: 1;
+}
+
+.header-title h1 i {
+    font-size: 17px;
+}
+
+
+/* =========================================================
+   BACK BUTTON
+========================================================= */
+
+.icon-button {
+    width: 34px;
+    height: 34px;
+
+    border: 1px solid transparent;
+    border-radius: 8px;
+
+    background: transparent;
+    color: #343a46;
+
+    font-size: 17px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.icon-button:hover {
+    background: #f1f4f8;
+}
+
+
+/* =========================================================
+   MAIN CONTENT
+========================================================= */
+
+.main-content {
+    width: 100%;
+
+    min-height: calc(100vh - 54px);
+
+    display: flex;
+    justify-content: center;
+
+    padding: 17px 30px 40px;
+}
+
+
+/* =========================================================
+   FORM CARD
+========================================================= */
+
+.form-card {
+    width: 100%;
+
+    max-width: 1100px;
+
+    min-height: 434px;
+
+    padding: 20px 26px 22px;
+
+    background: var(--white);
+
+    border-radius: var(--radius);
+
+    box-shadow: var(--shadow);
+}
+
+
+/* =========================================================
+   FORM
+========================================================= */
+
+#addItemForm {
+    width: 100%;
+
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    column-gap: 40px;
+
+    align-items: start;
+}
+
+.form-column {
+    width: 100%;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 10px;
+}
+
+
+/* =========================================================
+   FORM GROUP
+========================================================= */
+
+.form-group {
+    width: 100%;
+
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group label {
+    margin-bottom: 8px;
+
+    color: #17191e;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    line-height: 1.2;
+}
+
+
+/* =========================================================
+   INPUT / SELECT / TEXTAREA
+========================================================= */
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+
+    border: 1px solid var(--border);
+
+    outline: none;
+
+    background: var(--white);
+
+    color: #343941;
+
+    font-family: inherit;
+
+    font-size: 12px;
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease,
+        background 0.2s ease;
+}
+
+
+/* Input */
+
+.form-group input {
+    height: 37px;
+
+    padding: 0 10px;
+
+    border-radius: 6px;
+}
+
+
+/* Select */
+
+.form-group select {
+    height: 37px;
+
+    padding: 0 35px 0 10px;
+
+    border-radius: 6px;
+
+    appearance: none;
+
+    -webkit-appearance: none;
+
+    cursor: pointer;
+}
+
+
+/* Select wrapper */
+
+.select-wrapper {
+    position: relative;
+
+    width: 100%;
+}
+
+.select-wrapper::after {
+    content: "\f107";
+
+    position: absolute;
+
+    top: 50%;
+    right: 12px;
+
+    transform: translateY(-50%);
+
+    font-family:
+        "Font Awesome 6 Free";
+
+    font-weight: 900;
+
+    color: #333941;
+
+    font-size: 10px;
+
+    pointer-events: none;
+}
+
+
+/* Textarea */
+
+.form-group textarea {
+    min-height: 99px;
+
+    padding: 10px;
+
+    border-radius: 6px;
+
+    resize: vertical;
+}
+
+
+/* Focus */
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: var(--primary);
+
+    box-shadow:
+        0 0 0 3px rgba(31, 85, 229, 0.08);
+}
+
+
+/* Placeholder */
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color: #aeb3bb;
+}
+
+
+/* =========================================================
+   DATE INPUT
+========================================================= */
+
+input[type="date"] {
+    color: #454b54;
+
+    cursor: pointer;
+}
+
+input[type="date"]::-webkit-calendar-picker-indicator {
+    color: #20242a;
+
+    cursor: pointer;
+
+    opacity: 0.9;
+}
+
+
+/* =========================================================
+   CURRENCY INPUT
+========================================================= */
+
+.currency-input {
+    position: relative;
+
+    width: 100%;
+}
+
+.currency-input span {
+    position: absolute;
+
+    left: 10px;
+    top: 50%;
+
+    transform: translateY(-50%);
+
+    color: #777d86;
+
+    font-size: 10px;
+    font-weight: 600;
+
+    pointer-events: none;
+}
+
+.currency-input input {
+    padding-left: 30px;
+}
+
+
+/* =========================================================
+   ERROR MESSAGE
+========================================================= */
+
+.error-message {
+    min-height: 0;
+
+    margin-top: 4px;
+
+    color: var(--danger);
+
+    font-size: 8px;
+}
+
+.form-group.error input,
+.form-group.error select,
+.form-group.error textarea {
+    border-color: var(--danger);
+}
+
+
+/* =========================================================
+   FORM ACTIONS
+========================================================= */
+
+.form-actions {
+    display: flex;
+
+    justify-content: flex-end;
+    align-items: center;
+
+    gap: 10px;
+
+    margin-top: 16px;
+}
+
+
+/* =========================================================
+   BUTTON
+========================================================= */
+
+.btn {
+    height: 36px;
+
+    min-width: 84px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 7px;
+
+    padding: 0 17px;
+
+    border-radius: 6px;
+
+    font-family: inherit;
+
+    font-size: 12px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease,
+        color 0.2s ease,
+        transform 0.15s ease,
+        box-shadow 0.2s ease;
+}
+
+
+/* Batal */
+
+.btn-cancel {
+    border: 1px solid #5f6369;
+
+    background: var(--white);
+
+    color: #30343a;
+}
+
+.btn-cancel:hover {
+    background: #f5f6f8;
+
+    border-color: #363a40;
+}
+
+
+/* Simpan */
+
+.btn-save {
+    border: 1px solid var(--primary);
+
+    background: var(--primary);
+
+    color: var(--white);
+}
+
+.btn-save:hover {
+    background: var(--primary-dark);
+
+    border-color: var(--primary-dark);
+
+    box-shadow:
+        0 5px 12px rgba(31, 85, 229, 0.22);
+
+    transform: translateY(-1px);
+}
+
+.btn-save:active {
+    transform: translateY(0);
+}
+
+
+/* Loading */
+
+.btn-save.loading {
+    pointer-events: none;
+
+    opacity: 0.75;
+}
+
+.btn-save.loading i {
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+
+/* =========================================================
+   TOAST
+========================================================= */
+
+.toast {
+    position: fixed;
+
+    right: 22px;
+    bottom: 22px;
+
+    width: 330px;
+
+    display: flex;
+    align-items: center;
+
+    gap: 11px;
+
+    padding: 13px 14px;
+
+    background: var(--white);
+
+    border: 1px solid #e4e7eb;
+
+    border-radius: 10px;
+
+    box-shadow:
+        0 12px 35px rgba(0, 0, 0, 0.14);
+
+    opacity: 0;
+
+    visibility: hidden;
+
+    transform: translateY(15px);
+
+    transition:
+        opacity 0.25s ease,
+        transform 0.25s ease,
+        visibility 0.25s ease;
+
+    z-index: 9999;
+}
+
+.toast.show {
+    opacity: 1;
+
+    visibility: visible;
+
+    transform: translateY(0);
+}
+
+.toast-icon {
+    width: 30px;
+    height: 30px;
+
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: #e7f7ef;
+
+    color: #1b9a63;
+
+    font-size: 11px;
+}
+
+.toast-content {
+    min-width: 0;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 3px;
+
+    flex: 1;
+}
+
+.toast-content strong {
+    color: #252930;
+
+    font-size: 10px;
+}
+
+.toast-content span {
+    color: #777d86;
+
+    font-size: 9px;
+
+    line-height: 1.4;
+}
+
+.toast-close {
+    width: 25px;
+    height: 25px;
+
+    flex-shrink: 0;
+
+    border: none;
+
+    background: transparent;
+
+    color: #9ca1a9;
+
+    cursor: pointer;
+}
+
+.toast-close:hover {
+    color: #343941;
+}
+
+
+/* =========================================================
+   RESPONSIVE - TABLET
+========================================================= */
+
+@media (max-width: 800px) {
+
+    .main-content {
+        padding: 16px 20px 35px;
+    }
+
+    .form-card {
+        max-width: 680px;
+
+        padding: 20px;
+    }
+
+    #addItemForm {
+        column-gap: 25px;
+    }
+}
+
+
+/* =========================================================
+   RESPONSIVE - MOBILE
+========================================================= */
+
+@media (max-width: 620px) {
+
+    .page-header {
+        height: 52px;
+
+        padding: 0 14px;
+    }
+
+    .header-title h1 {
+        font-size: 15px;
+    }
+
+    .main-content {
+        min-height: calc(100vh - 52px);
+
+        padding: 14px;
+    }
+
+    .form-card {
+        padding: 18px 16px;
+
+        border-radius: 12px;
+    }
+
+    #addItemForm {
+        grid-template-columns: 1fr;
+
+        row-gap: 10px;
+    }
+
+    .form-column {
+        gap: 10px;
+    }
+
+    .form-group label {
+        font-size: 10px;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+        font-size: 10px;
+    }
+
+    .form-actions {
+        margin-top: 8px;
+    }
+
+    .btn {
+        min-width: 80px;
+    }
+
+    .toast {
+        left: 14px;
+        right: 14px;
+
+        bottom: 14px;
+
+        width: auto;
+    }
+}
+
+
+/* =========================================================
+   SMALL MOBILE
+========================================================= */
+
+@media (max-width: 380px) {
+
+    .main-content {
+        padding: 10px;
+    }
+
+    .form-card {
+        padding: 15px 13px;
+    }
+
+    .form-actions {
+        width: 100%;
+    }
+
+    .btn {
+        flex: 1;
+    }
+}
+/* Foto barang */
+.photo-box { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+#fotoPreview { width: 160px; height: 120px; object-fit: cover; border-radius: 8px; border: 1px solid #d7dde6; background: #f1f5f9; }
+.photo-actions { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+.photo-hint { color: #64748b; }
+.optional { font-weight: 400; color: #94a3b8; }

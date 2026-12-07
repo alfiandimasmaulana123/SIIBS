@@ -1,0 +1,122 @@
+/* Pembatasan tampilan berdasarkan role (hanya kosmetik).
+   Keamanan sebenarnya HARUS dijaga oleh backend. */
+
+/* Kepala Sekolah: hanya melihat */
+.role-kepsek #addItemButton,
+.role-kepsek #addButton,
+.role-kepsek #addRecord,
+.role-kepsek .action-edit-btn,
+.role-kepsek .action-delete-btn,
+.role-kepsek a[href^="Tambahbarang"],
+.role-kepsek [data-action="approve"],
+.role-kepsek [data-action="reject"],
+.role-kepsek [data-action="return"],
+.role-kepsek [data-action="condition"] { display: none !important; }
+
+/* Pengguna: tidak boleh mengelola data master; boleh mengajukan peminjaman */
+.role-pengguna #addItemButton,
+.role-pengguna #addButton,
+.role-pengguna .action-edit-btn,
+.role-pengguna .action-delete-btn,
+.role-pengguna a[href^="Tambahbarang"],
+.role-pengguna [data-action="approve"],
+.role-pengguna [data-action="reject"],
+.role-pengguna [data-action="return"],
+.role-pengguna [data-action="condition"],
+.role-pengguna:not(.mode-loans) #addRecord { display: none !important; }
+
+/* Menu / elemen khusus Admin */
+body:not(.role-admin) [data-admin-only] { display: none !important; }
+
+/* ---------- Dialog konfirmasi ---------- */
+.siibs-dialog-backdrop { position: fixed; inset: 0; z-index: 2000; display: flex; align-items: center; justify-content: center; padding: 16px; background: rgba(15, 23, 42, .45); }
+.siibs-dialog { width: 100%; max-width: 380px; padding: 24px; border-radius: 12px; background: #fff; box-shadow: 0 20px 50px rgba(15, 23, 42, .25); text-align: center; font-family: inherit; }
+.siibs-dialog-icon { width: 48px; height: 48px; margin: 0 auto 12px; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: #eff6ff; color: #1d4ed8; font-size: 20px; }
+.siibs-dialog-icon.danger { background: #fef2f2; color: #dc2626; }
+.siibs-dialog h3 { margin: 0 0 6px; font-size: 17px; color: #0f172a; }
+.siibs-dialog p { margin: 0 0 20px; color: #475569; font-size: 14px; line-height: 1.5; word-break: break-word; }
+.siibs-dialog-actions { display: flex; gap: 10px; justify-content: center; }
+.siibs-btn { min-width: 96px; min-height: 40px; padding: 0 16px; border: 1px solid #cbd3df; border-radius: 8px; background: #fff; color: #0f172a; font: inherit; font-weight: 600; cursor: pointer; }
+.siibs-btn:hover { background: #f1f4f8; }
+.siibs-btn-primary { border-color: #1d4ed8; background: #1d4ed8; color: #fff; }
+.siibs-btn-primary:hover { background: #1e40af; }
+.siibs-btn-danger { border-color: #dc2626; background: #dc2626; color: #fff; }
+.siibs-btn-danger:hover { background: #b91c1c; }
+.siibs-btn:focus-visible { outline: 3px solid rgba(29, 78, 216, .35); outline-offset: 2px; }
+
+/* ---------- Notifikasi ---------- */
+#notificationButton { position: relative; }
+.siibs-notif-badge { position: absolute; top: -6px; right: -6px; min-width: 16px; height: 16px; padding: 0 4px; border-radius: 8px; background: #dc2626; color: #fff; font-size: 10px; font-weight: 700; line-height: 16px; text-align: center; box-sizing: border-box; }
+.siibs-notif-panel { position: fixed; z-index: 1500; width: 320px; max-width: calc(100vw - 16px); max-height: 70vh; overflow-y: auto; border: 1px solid #e0e4eb; border-radius: 10px; background: #fff; box-shadow: 0 12px 32px rgba(15, 23, 42, .16); font-family: inherit; }
+.siibs-notif-head { padding: 12px 14px; border-bottom: 1px solid #eef1f5; font-weight: 700; color: #0f172a; }
+.siibs-notif-item { display: flex; gap: 10px; padding: 12px 14px; border-bottom: 1px solid #f1f4f8; color: #0f172a; text-decoration: none; font-size: 13px; }
+.siibs-notif-item:hover { background: #f8fafc; }
+.siibs-notif-item i { margin-top: 2px; }
+.siibs-notif-item small { display: block; margin-top: 2px; color: #64748b; font-size: 12px; }
+.siibs-notif-item.type-danger i { color: #dc2626; }
+.siibs-notif-item.type-warn i { color: #d97706; }
+.siibs-notif-item.type-info i { color: #1d4ed8; }
+.siibs-notif-empty { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 28px 14px; color: #94a3b8; font-size: 13px; }
+.siibs-notif-empty i { font-size: 24px; }
+@media print { .siibs-notif-panel, .siibs-dialog-backdrop, .siibs-notif-badge { display: none !important; } }
+
+/* Menu yang disembunyikan untuk role Pengguna */
+.role-pengguna [data-no-pengguna] { display: none !important; }
+
+/* Impor/Template barang: khusus Admin */
+.role-pengguna #importButton, .role-pengguna #templateButton,
+.role-kepsek #importButton, .role-kepsek #templateButton { display: none !important; }
+.siibs-dialog p { white-space: pre-line; }
+
+/* ---------- Menu navigasi tetap (js/siibs-nav.js) — halaman selain Dashboard ----------
+   Tampilannya SAMA dengan sidebar Dashboard: nilai di bawah disalin dari dashboard.style.css
+   (warna #1f55e5 = --primary, #eef3ff = --primary-light, #e6e8ec = --border, #ef4444 = --red).
+   Kelas berawalan "siibs-" dipakai agar tidak bentrok dengan CSS bawaan tiap halaman. */
+.siibs-sidebar, .siibs-sidebar * { margin: 0; padding: 0; box-sizing: border-box; }
+body.siibs-has-nav { padding-left: 235px; }
+.siibs-sidebar { position: fixed; top: 0; left: 0; z-index: 1000; width: 235px; height: 100vh; display: flex; flex-direction: column; background: #ffffff; border-right: 1px solid #e6e8ec; font-family: "Inter", sans-serif; font-size: 13px; line-height: normal; -webkit-font-smoothing: antialiased; transition: transform .3s ease; }
+.siibs-sidebar-logo { height: 64px; flex-shrink: 0; display: flex; align-items: center; gap: 10px; padding: 10px 16px; background: #1f55e5; color: #fff; text-decoration: none; }
+.siibs-sidebar-logo img { width: 40px; height: 40px; object-fit: contain; }
+.siibs-logo-text { display: flex; flex-direction: column; }
+.siibs-logo-text h2 { color: #fff; font-size: 20px; font-weight: 800; line-height: 1.1; }
+.siibs-logo-text span { margin-top: 3px; color: #fff; font-size: 12px; opacity: .85; }
+.siibs-sidebar-nav { flex: 1; overflow-y: auto; padding: 18px 10px; }
+.siibs-sidebar-nav::-webkit-scrollbar { width: 4px; }
+.siibs-sidebar-nav::-webkit-scrollbar-thumb { background: #dfe2e7; border-radius: 10px; }
+.siibs-nav-section { margin-bottom: 21px; }
+.siibs-nav-title { display: block; padding: 0 12px; margin-bottom: 7px; color: #a0a5ad; font-size: 10px; font-weight: 600; letter-spacing: .3px; text-transform: uppercase; }
+.siibs-nav-link { position: relative; display: flex; align-items: center; gap: 10px; min-height: 34px; padding: 7px 12px; margin-bottom: 2px; border-radius: 6px; color: #505660; font-size: 13px; font-weight: 500; text-decoration: none; transition: background .2s ease, color .2s ease; }
+.siibs-nav-link i { width: 18px; text-align: center; color: #676d76; font-size: 10px; transition: color .2s ease; }
+.siibs-nav-link:hover { background: #f3f6fc; color: #1f55e5; }
+.siibs-nav-link:hover i { color: #1f55e5; }
+.siibs-nav-link.siibs-active { background: #eef3ff; color: #1f55e5; font-weight: 600; }
+.siibs-nav-link.siibs-active i { color: #1f55e5; }
+.siibs-nav-link.siibs-sub-link { min-height: 32px; padding-left: 42px; font-size: 12px; }
+.siibs-sidebar-bottom { flex-shrink: 0; padding: 13px 14px 15px; border-top: 1px solid #e6e8ec; }
+.siibs-profile { display: flex; align-items: center; gap: 9px; margin-bottom: 10px; color: inherit; text-decoration: none; }
+.siibs-avatar { flex-shrink: 0; display: flex; align-items: center; justify-content: center; width: 27px; height: 27px; border-radius: 7px; background: #e8eaff; color: #554de2; font-size: 12px; font-weight: 700; }
+.siibs-user-info { display: flex; flex-direction: column; min-width: 0; }
+.siibs-user-info strong { color: #292c32; font-size: 12px; font-weight: 600; }
+.siibs-user-info span { margin-top: 2px; color: #999fa8; font-size: 10px; }
+.siibs-logout { width: 100%; display: flex; align-items: center; gap: 8px; padding: 4px 0; border: none; background: transparent; color: #ef4444; font-family: inherit; font-size: 13px; cursor: pointer; }
+.siibs-logout:hover { color: #c92f3d; }
+.siibs-logout i { font-size: 13px; }
+.siibs-nav-link:focus-visible, .siibs-profile:focus-visible, .siibs-logout:focus-visible { outline: 2px solid #1f55e5; outline-offset: -2px; }
+.siibs-nav-toggle { display: none; flex-shrink: 0; align-items: center; justify-content: center; width: 36px; height: 36px; margin-right: 8px; border: 1px solid #e0e4eb; border-radius: 8px; background: #fff; color: #343a46; font-size: 15px; cursor: pointer; }
+.siibs-nav-toggle:hover { background: #f1f4f8; }
+.siibs-nav-backdrop { position: fixed; inset: 0; z-index: 999; background: rgba(15, 23, 42, .4); }
+/* Titik patah sama dengan Dashboard: <=1000px sidebar 210px; <=650px menjadi laci */
+@media (max-width: 1000px) {
+    body.siibs-has-nav { padding-left: 210px; }
+    .siibs-sidebar { width: 210px; }
+}
+@media (max-width: 650px) {
+    body.siibs-has-nav { padding-left: 0; }
+    .siibs-sidebar { width: 235px; visibility: hidden; transform: translateX(-100%); transition: transform .3s ease, visibility 0s linear .3s; }
+    .siibs-sidebar.open { visibility: visible; transform: translateX(0); box-shadow: 0 0 30px rgba(15, 23, 42, .25); transition: transform .3s ease, visibility 0s; }
+    .siibs-nav-toggle { display: inline-flex; }
+}
+@media print {
+    .siibs-sidebar, .siibs-nav-toggle, .siibs-nav-backdrop { display: none !important; }
+    body.siibs-has-nav { padding-left: 0 !important; }
+}
